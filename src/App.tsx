@@ -306,7 +306,7 @@ function Experience() {
 
       <div className="reveal mb-20 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
         {[
-          ["50,000+", "adversarial test cases"],
+          ["80,000+", "adversarial test cases"],
           ["16", "security categories"],
           ["99.3%", "IDS detection accuracy"],
           ["8.49", "CGPA at BITS Pilani"],

@@ -168,7 +168,7 @@ export const experience = [
     org: "LockThreat",
     focus: "AI Security & Security Testing",
     points: [
-      "Engineered an adversarial security-testing pipeline evaluating 50,000+ benign and adversarial cases across 16 categories — generation, execution, classification and reporting, fully automated.",
+      "Engineered an adversarial security-testing pipeline evaluating 80,000+ benign and adversarial cases across 16 categories — generation, execution, classification and reporting, fully automated.",
       "Built an AI model discovery module aggregating security-relevant models from Hugging Face, GitHub and OpenRouter for LLM red teaming.",
       "Ran adversarial testing, control validation and regression analysis on evasion, latency, false positives and detection failures.",
       "Owned end-to-end QA of the LockThreat security console across frontend and backend.",
