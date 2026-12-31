@@ -1,14 +1,15 @@
 import * as React from "react"
-import { ArrowDownRight, ArrowUpRight, Briefcase, Download, FolderOpen } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, BookOpen, Briefcase, Download, FolderOpen } from "lucide-react"
 import { LiquidNavbar, NimbusIcons } from "@/components/ui/liquid-glass-navbar"
 import GlassFolder from "@/components/ui/glass-folder-cards"
 import { CoverFlow } from "@/components/ui/cover-flow"
-import { certifications, education, experience, folders, profile, projects, skills, type Project } from "@/data"
+import { certifications, citedBy, education, experience, folders, profile, projects, publications, skills, type Project } from "@/data"
 
 const ico = { size: 18, strokeWidth: 1.8 }
 const NAV = [
   { id: "home", label: "Home", icon: NimbusIcons.home, fx: "none" as const },
   { id: "work", label: "Work", icon: <FolderOpen {...ico} />, fx: "none" as const },
+  { id: "publications", label: "Papers", icon: <BookOpen {...ico} />, fx: "none" as const },
   { id: "experience", label: "Experience", icon: <Briefcase {...ico} />, fx: "none" as const },
   { id: "about", label: "About", icon: NimbusIcons.user, fx: "none" as const },
   { id: "contact", label: "Contact", icon: NimbusIcons.plane, fx: "none" as const },
@@ -297,10 +298,188 @@ function Work() {
   )
 }
 
+function PaperArt({ motif, badge }: { motif?: "orbit" | "chain"; badge?: { value: string; label: string } }) {
+  const stroke = "rgba(255,255,255,.22)"
+  return (
+    <div className="relative mt-10 hidden aspect-[4/3] max-w-md overflow-hidden rounded-2xl border border-line bg-[radial-gradient(120%_90%_at_80%_0%,rgba(64,110,255,.22),transparent_60%),radial-gradient(90%_80%_at_0%_100%,rgba(255,106,61,.18),transparent_60%)] lg:block">
+      <div aria-hidden className="absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" style={{ backgroundImage: "radial-gradient(var(--color-line) 1px,transparent 1.4px)", backgroundSize: "18px 18px" }} />
+      <svg aria-hidden viewBox="0 0 400 300" className="absolute inset-0 size-full" fill="none" stroke={stroke} strokeWidth="1">
+        {motif === "orbit" && (
+          <g transform="translate(290 90)">
+            {[30, 60, 95, 135].map((r) => <circle key={r} r={r} />)}
+            <ellipse rx="135" ry="42" transform="rotate(-24)" />
+            <ellipse rx="95" ry="28" transform="rotate(38)" />
+            <circle r="5" fill="#ff6a3d" stroke="none" />
+            <circle cx="95" cy="0" r="3.5" fill="#fff" stroke="none" />
+            <circle cx="-48" cy="-82" r="3" fill="#406eff" stroke="none" />
+          </g>
+        )}
+        {motif === "chain" && (
+          <g>
+            {[0, 1, 2].map((i) => (
+              <g key={i} transform={`translate(${190 + i * 70} ${40 + i * 38})`}>
+                <rect width="54" height="54" rx="10" />
+                <path d="M12 20h30M12 28h22M12 36h26" />
+                {i < 2 && <path d="M27 54v18l43 0" strokeDasharray="3 4" />}
+                {i === 2 && <circle cx="43" cy="12" r="3.5" fill="#ff6a3d" stroke="none" />}
+              </g>
+            ))}
+          </g>
+        )}
+      </svg>
+      {badge && (
+        <p className="absolute bottom-6 left-6 right-6">
+          <span className="block font-serif text-5xl italic leading-none text-ink">{badge.value}</span>
+          <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.2em] text-muted">{badge.label}</span>
+        </p>
+      )}
+    </div>
+  )
+}
+
+function CopyBibtex({ text }: { text: string }) {
+  const [done, setDone] = React.useState(false)
+  return (
+    <button
+      type="button"
+      onClick={() => { navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1800) }) }}
+      className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm transition hover:border-white/40 hover:bg-white/5"
+    >
+      {done ? "Copied ✓" : "Copy BibTeX"}
+    </button>
+  )
+}
+
+function Publications() {
+  return (
+    <section id="publications" className="px-5 py-28 md:px-10 md:py-40">
+      <SectionHead index="02" label="Publications">
+        Research, <em>on the record</em>.
+      </SectionHead>
+
+      <div>
+        {publications.map((p) => (
+          <article key={p.id} className="reveal grid gap-10 border-t border-line py-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                <span className="text-accent">{p.venue}</span> · {p.date}
+              </p>
+              <h3 className="mt-4 text-2xl font-medium leading-tight tracking-[-0.03em] md:text-3xl">{p.title}</h3>
+              <p className="mt-4 text-[15px] text-muted">
+                {p.authors.map((a, i) => (
+                  <React.Fragment key={a}>
+                    {i > 0 && ", "}
+                    {a === "Ritvik Bhatnagar" ? <span className="font-medium text-ink">{a} <span className="font-normal text-muted">(first author)</span></span> : a}
+                  </React.Fragment>
+                ))}
+              </p>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{p.field}</p>
+              {p.citations ? (
+                <p className="mt-4 inline-block rounded-full border border-accent/50 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                  Cited by {p.citations} · as of 31 Dec 2026
+                </p>
+              ) : null}
+              <PaperArt motif={p.motif} badge={p.badge} />
+            </div>
+
+            <div className="lg:col-span-7">
+              <p className="text-lg leading-relaxed text-ink/90">{p.summary}</p>
+
+              {p.stats && (
+                <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+                  {p.stats.map((st) => (
+                    <div key={st.label} className="bg-bg p-5">
+                      <p className="text-3xl font-medium tracking-[-0.04em]">{st.value}</p>
+                      <p className="mt-1.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted">{st.label}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {p.results && (
+                <div className="mt-8 overflow-x-auto rounded-2xl border border-line">
+                  <table className="w-full min-w-[420px] text-left text-[15px]">
+                    <thead className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                      <tr>{["Dataset", "Version", "Accuracy", "F1"].map((h) => <th key={h} className="px-5 py-3 font-normal">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {p.results.map((r) => (
+                        <tr key={r.dataset + r.version} className="border-t border-line">
+                          <td className="px-5 py-3">{r.dataset}</td>
+                          <td className="px-5 py-3 text-muted">{r.version}</td>
+                          <td className="px-5 py-3">{r.accuracy}</td>
+                          <td className="px-5 py-3">{r.f1}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {p.finding && (
+                <p className="mt-6 text-[15px] leading-relaxed text-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Key finding</span>
+                  <br />
+                  {p.finding}
+                </p>
+              )}
+
+              {p.contributions && (
+                <div className="mt-8">
+                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">Contributions</p>
+                  <ul className="space-y-2.5">
+                    {p.contributions.map((c) => (
+                      <li key={c} className="flex gap-3 text-[15px] leading-relaxed text-muted">
+                        <span className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {p.tags && <div className="mt-8 flex flex-wrap gap-2">{p.tags.map((t) => <Pill key={t}>{t}</Pill>)}</div>}
+
+              {(p.links || p.bibtex) && (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {p.links?.map((l) => (
+                    <a key={l.label} href={l.href} target="_blank" rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm transition hover:border-white/40 hover:bg-white/5">
+                      {l.label} <ArrowUpRight className="size-4" />
+                    </a>
+                  ))}
+                  {p.bibtex && <CopyBibtex text={p.bibtex} />}
+                </div>
+              )}
+
+              {p.citations ? (
+                <div className="mt-12">
+                  <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Cited by</p>
+                  <ul>
+                    {citedBy.map((c) => (
+                      <li key={c.href} className="border-t border-line py-4">
+                        <a href={c.href} target="_blank" rel="noreferrer" className="group block">
+                          <span className="text-[15px] leading-snug transition group-hover:text-accent">{c.title} <ArrowUpRight className="inline size-3.5" /></span>
+                          <span className="mt-1.5 block text-[13px] text-muted">{c.authors}</span>
+                          <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">{c.venue} · {c.date}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function Experience() {
   return (
     <section id="experience" className="px-5 py-28 md:px-10 md:py-40">
-      <SectionHead index="02" label="Experience">
+      <SectionHead index="03" label="Experience">
         Where the <em>work</em> happens.
       </SectionHead>
 
@@ -308,7 +487,7 @@ function Experience() {
         {[
           ["80,000+", "adversarial test cases"],
           ["16", "security categories"],
-          ["99.3%", "IDS detection accuracy"],
+          ["99.14%", "IDS accuracy, TON_IoT"],
           ["8.49", "CGPA at BITS Pilani"],
         ].map(([v, l]) => (
           <div key={l} className="bg-bg p-6 md:p-8">
@@ -345,7 +524,7 @@ function Experience() {
 function About() {
   return (
     <section id="about" className="px-5 py-28 md:px-10 md:py-40">
-      <SectionHead index="03" label="About">
+      <SectionHead index="04" label="About">
         Security engineer by training, <em>builder</em> by habit.
       </SectionHead>
 
@@ -415,7 +594,7 @@ function Contact() {
       <div aria-hidden className="orb pointer-events-none absolute -bottom-[30%] left-1/2 h-[60vmax] w-[60vmax] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,106,61,.22),transparent)] blur-2xl" />
       <div className="relative">
         <p className="reveal font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          <span className="text-accent">04</span> — Contact
+          <span className="text-accent">05</span> — Contact
         </p>
         <h2 className="reveal mt-8 font-serif text-[clamp(3rem,10vw,9.5rem)] leading-[0.9] tracking-tight">
           Let’s make something <em className="text-accent">hold.</em>
@@ -470,6 +649,7 @@ export default function App() {
       <main>
         <Hero />
         <Work />
+        <Publications />
         <Experience />
         <About />
         <Contact />

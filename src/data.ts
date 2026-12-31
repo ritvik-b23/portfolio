@@ -56,12 +56,12 @@ export const projects: Project[] = [
     summary:
       "Anomaly-based intrusion and malware detection for IoT traffic, using a hybrid quantum–classical ensemble.",
     points: [
-      "QSVM + QNN + Random Forest ensemble reaching 99.3% detection accuracy.",
+      "QSVM + QNN with a Random Forest meta-learner: 99.14% accuracy and 99.43% F1 on TON_IoT.",
       "Evaluated on TON_IoT and CICIDS2017, with runs on real quantum hardware.",
-      "Feature selection, attack classification and publication-ready metric tables.",
+      "First-author paper on arXiv (2605.28879), already cited by 4 papers.",
     ],
     stack: ["PennyLane", "PyTorch", "Scikit-learn", "Databricks"],
-    stat: { value: "99.3%", label: "detection accuracy" },
+    stat: { value: "99.14%", label: "accuracy · TON_IoT" },
   },
   {
     id: "erc1155",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
       "An ERC-1155 framework for secure, verifiable asset transfer between platforms — proven on a healthcare records system.",
     points: [
       "Patient and provider portals minting and sharing medical records as on-chain assets.",
-      "Paper accepted for presentation at IEEE GLOBECOM 2026.",
+      "First author of the paper presented at IEEE GLOBECOM 2026 (IEEE Xplore publication forthcoming).",
       "Since grown into a permission ledger API: data released only under a valid, purpose-bound consent, with a signed, hash-chained audit log and per-agent access control for AI.",
     ],
     stack: ["Solidity", "Hardhat", "TypeScript", "PostgreSQL", "ethers.js"],
@@ -188,11 +188,11 @@ export const experience = [
 export const skills = [
   {
     group: "Security",
-    items: ["Adversarial testing", "LLM red teaming", "Vulnerability assessment", "Intrusion detection", "Malware detection", "Detection engineering"],
+    items: ["Adversarial testing", "LLM red teaming", "Vulnerability assessment", "Intrusion detection", "Malware detection", "Detection engineering", "Security control validation", "Security analytics"],
   },
   {
     group: "AI / ML",
-    items: ["PyTorch", "Scikit-learn", "Hugging Face", "LangChain", "FAISS · RAG", "Model evaluation"],
+    items: ["PyTorch", "Scikit-learn", "Hugging Face", "LangChain", "FAISS · RAG", "Model evaluation", "Claude Code"],
   },
   {
     group: "Backend",
@@ -200,7 +200,7 @@ export const skills = [
   },
   {
     group: "Systems",
-    items: ["Linux", "Docker", "TCP/IP · DNS", "Network security", "AWS", "Git"],
+    items: ["Linux", "Docker", "TCP/IP · DNS", "Network security", "Subnetting", "AWS", "Git"],
   },
 ]
 
@@ -213,6 +213,124 @@ export const certifications = [
   "IBM — Cybersecurity Fundamentals",
   "Mastercard — Cybersecurity Job Simulation",
   "J.P. Morgan — AWS Solutions Architecture",
+  "Anthropic — Claude Code 101",
+  "Anthropic — Claude Code in Action",
   "Google Cloud — Introduction to Generative AI",
   "Autodesk — UAE AI Camp",
+]
+
+export const publications = [
+  {
+    id: "meta-quantum",
+    title: "Meta-Quantum Ensemble Framework for Robust Network Intrusion Detection",
+    authors: ["Ritvik Bhatnagar", "Nouhaila Innan", "Angel Arul Jothi J.", "Muhammad Shafique"],
+    venue: "arXiv preprint",
+    date: "May 2026",
+    field: "Quantum Physics · Cryptography and Security",
+    citations: 4,
+    badge: { value: "99.14%", label: "accuracy · TON_IoT" },
+    motif: "orbit",
+    summary:
+      "Can different kinds of quantum models catch network attacks better together than alone? This paper combines a Quantum Support Vector Machine and a Quantum Neural Network, with a Random Forest making the final decision from both.",
+    results: [
+      { dataset: "TON IoT", version: "Hard-vote", accuracy: "99.14%", f1: "99.43%" },
+      { dataset: "TON IoT", version: "Probability", accuracy: "98.57%", f1: "99.05%" },
+      { dataset: "CICIDS2017", version: "Probability", accuracy: "97.14%", f1: "81.48%" },
+    ],
+    finding:
+      "Combining the quantum models improved selected metrics, although Random Forest and XGBoost on their own still scored highest.",
+    links: [
+      { label: "Abstract", href: "https://arxiv.org/abs/2605.28879" },
+      { label: "PDF", href: "https://arxiv.org/pdf/2605.28879" },
+      { label: "Web version", href: "https://arxiv.org/html/2605.28879" },
+      { label: "DOI", href: "https://doi.org/10.48550/arXiv.2605.28879" },
+    ],
+    bibtex: `@misc{bhatnagar2026metaquantum,
+  title={Meta-Quantum Ensemble Framework for Robust Network Intrusion Detection},
+  author={Ritvik Bhatnagar and Nouhaila Innan and Angel Arul Jothi J. and Muhammad Shafique},
+  year={2026},
+  eprint={2605.28879},
+  archivePrefix={arXiv},
+  primaryClass={quant-ph},
+  url={https://arxiv.org/abs/2605.28879}
+}`,
+  },
+  {
+    id: "interop",
+    title: "Secure Cross-platform Interoperability using Blockchain for Healthcare Management System as Proof of Concept",
+    authors: ["Ritvik Bhatnagar", "Pranav M. Pawar", "Mithun Mukherjee", "Raja Muthalagu", "Constandinos X. Mavromoustakis", "Mian Guo", "Zhiping Peng"],
+    venue: "Presented at IEEE GLOBECOM 2026",
+    date: "2026",
+    field: "IEEE Xplore publication forthcoming",
+    summary:
+      "Digital assets stay locked inside the platform that issued them. This paper proposes a blockchain framework for secure, verifiable asset transfer across platforms, with a unified identity and ownership layer. As a proof of concept it runs a healthcare consent system, where patients own ERC-1155 medical-record tokens and decide which providers can access them.",
+    badge: { value: "ERC-1155", label: "consent as a token" },
+    motif: "chain",
+    stats: [
+      { value: "3", label: "permission levels · patient, provider, record" },
+      { value: "2", label: "consent states · grant / revoke" },
+      { value: "4", label: "audited events · mint, grant, revoke, access" },
+      { value: "7", label: "contract operations" },
+      { value: "4", label: "assets in one parallel batch" },
+    ],
+    contributions: [
+      "Interoperability model that keeps per-asset permissions intact when ownership transfers.",
+      "ERC-1155 as one unified representation for multi-asset lifecycles under a single contract.",
+      "Three-level patient–provider–record mapping that turns consent into on-chain decisions.",
+      "Event-driven audit trail for immutable traceability of every consent transition.",
+      "End-to-end proof of concept with separate patient and provider portals.",
+    ],
+    finding:
+      "Swap medical records for avatars, items or NFTs and the same design gives a direct model for metaverse asset portability. Medical data stays off-chain, so PHI never touches the ledger.",
+    tags: ["Smart Contracts", "ERC-1155", "Decentralized Identity", "Interoperability", "Metaverse Asset Portability"],
+  },
+] as {
+  id: string
+  title: string
+  authors: string[]
+  venue: string
+  date: string
+  field: string
+  citations?: number
+  summary: string
+  results?: { dataset: string; version: string; accuracy: string; f1: string }[]
+  finding?: string
+  badge?: { value: string; label: string }
+  motif?: "orbit" | "chain"
+  stats?: { value: string; label: string }[]
+  contributions?: string[]
+  tags?: string[]
+  links?: { label: string; href: string }[]
+  bibtex?: string
+}[]
+
+export const citedBy = [
+  {
+    title: "QUANTUM-IDS: a quantum-inspired deep learning framework with multi-scale temporal analysis and meta-learning for network intrusion detection",
+    authors: "K. Sudhakar, Vishnu Kumar Mishra, Parthasaradhi Mayasala, B. Hari Krishna, S. Satya Narayana",
+    venue: "Scientific Reports",
+    date: "Nov 2026",
+    href: "https://doi.org/10.1038/s41598-026-80908-0",
+  },
+  {
+    title: "How Quantum Is the Advantage? A Fair, Calibration- and Noise-Aware Benchmark and Attribution Audit of Quantum Machine Learning for Network Intrusion Detection",
+    authors: "Syeda Anshrah Gillani, Mirza Samad Ahmed Baig, Shahid Munir Shah, Asher Ali, Hamzah Siddiqui",
+    venue: "arXiv",
+    date: "Aug 2026",
+    href: "https://arxiv.org/abs/2608.18155",
+  },
+  {
+    title: "Reconstructing False Alarm and Detection Rates in Quantum Machine Learning for Intrusion Detection",
+    authors: "Roberto Fernández-Barrios, Iker Pastor-López, Asier González-Santocildes, Pablo García Bringas",
+    venue: "arXiv",
+    date: "Oct 2026",
+    href: "https://arxiv.org/abs/2610.35235",
+  },
+  {
+    title: "Q-MALDetect: Quantum Image-Based Malware Detection and Adversarial Robustness Analysis",
+    authors: "Walid El Maouaki, Mohammad Izen, Nouhaila Innan, Alberto Marchisio, Muhammad Shafique",
+    venue: "arXiv",
+    date: "Oct 2026",
+    href: "https://arxiv.org/abs/2610.26240",
+  },
 ]
